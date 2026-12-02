@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.DS_Store
+factory/clips/*
+factory/renders/
+factory/logs/
+factory/skill/sfx-lib/
+!factory/clips/.gitkeep

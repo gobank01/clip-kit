@@ -1,0 +1,49 @@
+{"title":"Rolex เป็นของมูลนิธิการกุศล",
+"images":{
+ "london":"A 1905 London street with horse carriages and shop fronts, sepia vintage photo look, people seen from behind, no readable text, no logos.",
+ "geneva":"Geneva lakeside with a fountain and old buildings, calm morning, no readable text, no logos.",
+ "watch":"A luxury mechanical wristwatch movement with tiny gears, macro close-up, dramatic light, no logos, no text.",
+ "swim":"A woman swimmer seen from behind in a cold grey sea in the 1920s, sepia, no text.",
+ "foundation":"An elegant quiet foundation office with wood paneling and documents on a desk, no people, no readable text, no logos.",
+ "charity":"Students seen from behind in a bright university lecture hall, warm light, no readable text, no logos."},
+"lines":[
+ "รู้ไหมครับ... นาฬิกาโรเล็กซ์ แบรนด์หรูระดับโลก เป็นของมูลนิธิการกุศล ไม่มีผู้ถือหุ้นที่มารับเงินปันผล",
+ "ปีหนึ่งเก้าศูนย์ห้า... ฮันส์ วิลส์ดอร์ฟ ชาวเยอรมัน ตั้งบริษัทขายนาฬิกาในลอนดอน",
+ "เขาอยากได้ชื่อแบรนด์ที่สั้น... ออกเสียงได้ทุกภาษา และพิมพ์บนหน้าปัดนาฬิกาได้สวย",
+ "ชื่อ โรเล็กซ์ ไม่มีความหมายอะไรเป็นพิเศษ... ถูกคิดขึ้นมาเพื่อเหตุผลนี้เลย",
+ "ต่อมาบริษัทย้ายไปเจนีวา... และสร้างนาฬิกากันน้ำ ที่ถูกใส่ว่ายข้ามช่องแคบอังกฤษ",
+ "หลังภรรยาเสียชีวิต... วิลส์ดอร์ฟไม่มีลูก เขาตั้งมูลนิธิขึ้นมา",
+ "และยกหุ้นบริษัทโรเล็กซ์ทั้งหมด ให้มูลนิธิเป็นเจ้าของ",
+ "เงินที่มูลนิธิได้ ส่วนนึงถูกใช้ทำการกุศล... ทั้งด้านการศึกษา และช่วยเหลือสังคม",
+ "นาฬิกาที่คนมองว่าเป็นของคนรวย... เบื้องหลังกลับเป็นเจ้าของโดยมูลนิธิ",
+ "แบรนด์ที่อยู่ได้นานที่สุด... บางทีคือแบรนด์ที่ไม่ต้องรีบทำกำไรให้ใคร"],
+"long":[0,4,8,9],
+"scenes":[
+ {"from":0,"bg":"img:watch","items":[
+  {"sticker":"costume-watchmaker","x":40,"y":840,"w":500,"at":0.05},
+  {"bub":"รู้ไหม? Rolex เป็นของมูลนิธิการกุศล","cls":"q","y":300,"at":0.35,"punch":true}]},
+ {"from":1,"bg":"img:london","items":[
+  {"big":"1905","cls":"c","y":250,"size":200,"at":[1,"ปีหนึ่ง"]},
+  {"torn":"Hans Wilsdorf · ลอนดอน","cls":"y","y":1450,"size":66,"rot":-2,"at":[1,"ฮันส์"],"punch":true}]},
+ {"from":2,"bg":"img:watch","items":[
+  {"torn":"สั้น","cls":"w","x":100,"y":280,"size":76,"rot":-3,"at":[2,"สั้น"]},
+  {"torn":"ออกเสียงได้ทุกภาษา","cls":"w","x":200,"y":440,"size":66,"rot":3,"at":[2,"ทุกภาษา"]},
+  {"torn":"พิมพ์บนหน้าปัดสวย","cls":"y","y":1450,"size":66,"rot":-2,"at":[2,"หน้าปัด"],"punch":true}]},
+ {"from":3,"bg":"grid","items":[
+  {"logo":"rolex","y":500,"w":860,"at":[3,"ชื่อ"],"punch":true},
+  {"torn":"ไม่มีความหมายพิเศษ","cls":"y","y":950,"size":70,"rot":-2,"at":[3,"ไม่มีความหมาย"]}]},
+ {"from":4,"bg":"img:swim","items":[
+  {"torn":"ย้ายไปเจนีวา","cls":"w","x":80,"y":260,"size":66,"rot":-2,"at":[4,"เจนีวา"]},
+  {"torn":"นาฬิกากันน้ำ ว่ายข้ามช่องแคบ","cls":"y","y":1450,"size":58,"rot":2,"at":[4,"ช่องแคบ"],"punch":true}]},
+ {"from":5,"bg":"img:geneva","items":[
+  {"torn":"ไม่มีลูก → ตั้งมูลนิธิ","cls":"y","y":1450,"size":66,"rot":-2,"at":[5,"มูลนิธิ"],"punch":true}]},
+ {"from":6,"bg":"img:foundation","items":[
+  {"stamp":"ยกหุ้นทั้งหมดให้มูลนิธิ","x":60,"y":900,"size":96,"rot":-8,"boom":true,"at":[6,"ยกหุ้น"],"shake":true}]},
+ {"from":7,"bg":"img:charity","items":[
+  {"torn":"การศึกษา · ช่วยเหลือสังคม","cls":"y","y":1450,"size":62,"rot":-2,"at":[7,"การศึกษา"],"punch":true}]},
+ {"from":8,"bg":"img:watch","items":[
+  {"torn":"ของคนรวย?","cls":"w","x":80,"y":260,"size":70,"rot":-2,"at":[8,"คนรวย"]},
+  {"torn":"เจ้าของคือมูลนิธิ","cls":"y","y":1450,"size":72,"rot":2,"at":[8,"เจ้าของ"],"punch":true}]},
+ {"from":9,"bg":"paper","items":[
+  {"card":["แบรนด์ที่อยู่ได้นานที่สุด","คือแบรนด์ที่<em>ไม่ต้องรีบทำกำไรให้ใคร</em>"],"at2":[9,"ไม่ต้องรีบ"]}]}
+]}

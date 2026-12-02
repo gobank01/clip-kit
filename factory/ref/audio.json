@@ -1,0 +1,44 @@
+{
+ "voice": {
+  "id": "hhEmZl2Trn7qmuN3HpAy",
+  "model": "eleven_v4",
+  "stability": 0.3,
+  "similarity": 0.8,
+  "fx": "highpass=f=90,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.4:g=3,equalizer=f=9500:t=h:w=0.7:g=2,acompressor=threshold=0.08:ratio=3:attack=4:release=90:makeup=2"
+ },
+ "sfx": {
+  "pop": [
+   "library sfx_pop",
+   0.5
+  ],
+  "whoosh": [
+   "library sfx_whoosh",
+   1
+  ],
+  "stamp": [
+   "library sfx_stamp",
+   0.6
+  ],
+  "shutter": [
+   "library sfx_shutter",
+   0.5
+  ],
+  "boom": [
+   "library sfx_boom",
+   1
+  ],
+  "sparkle": [
+   "library sfx_sparkle",
+   1.8
+  ],
+  "tap": [
+   "library sfx_tap",
+   0.5
+  ]
+ },
+ "music": {
+  "file": "../../assets/music_wonder.mp3",
+  "volume": 0.08,
+  "dips": []
+ }
+}
