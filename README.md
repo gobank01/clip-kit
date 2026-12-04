@@ -12,9 +12,9 @@ Claude จะเขียนบท → เจนภาพฉาก+ปก (ฟ�
 ติดตั้ง clip-kit ให้หน่อย: รัน mkdir -p ~/clip-kit && curl -fsSL https://github.com/gobank01/clip-kit/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/clip-kit แล้วอ่าน ~/clip-kit/skills/clip-kit-setup/SKILL.md ทำตามทุกขั้นจนจบ
 ```
 
-Claude ทำเองเกือบหมด คุณแค่ (1) วาง API key ElevenLabs + OpenRouter ครั้งเดียว (2) กดล็อกอิน ChatGPT ในเบราว์เซอร์ (3) Mac: ใส่รหัสผ่านเครื่องถ้ายังไม่มี Homebrew · Windows: กด Yes ตอนลงโปรแกรม
+Claude ทำเองเกือบหมด คุณแค่ (1) วาง API key ElevenLabs ครั้งเดียว (2) กดล็อกอิน ChatGPT ในเบราว์เซอร์ (3) Mac: ใส่รหัสผ่านเครื่องถ้ายังไม่มี Homebrew · Windows: กด Yes ตอนลงโปรแกรม
 
-ต้องมี: Mac หรือ Windows 10/11 · Claude Code · บัญชี ChatGPT Plus ขึ้นไป · บัญชี ElevenLabs (มี API key) · OpenRouter ไม่บังคับ
+ต้องมี: Mac หรือ Windows 10/11 · Claude Code · บัญชี ChatGPT Plus ขึ้นไป · บัญชี ElevenLabs (มี API key)
 
 ## ในนี้มีอะไร
 

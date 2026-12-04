@@ -135,8 +135,7 @@ def test_eleven(env):
 def test_openrouter(env):
     key = env.get("OPENROUTER_API_KEY", "")
     if not key:
-        print("! OpenRouter            ยังไม่ได้ใส่ (ไม่บังคับ — สำรองเจนภาพเมื่อโควตา ChatGPT หมด)")
-        return True
+        return True  # ไม่ใช้ในชุดนี้ — ทดสอบเฉพาะถ้ามีคนใส่ไว้เอง
     st, j, det = call("https://openrouter.ai/api/v1/key", {"Authorization": "Bearer " + key})
     if st == 200:
         d = j.get("data", j)

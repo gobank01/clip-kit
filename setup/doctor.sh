@@ -92,10 +92,9 @@ else bad "ตัวละครผู้เล่า" "ท่าไม่คร�
 # 6) .env (แค่ดูว่ามีค่า — ทดสอบจริงด้วย setup/keys.py test)
 E="$K/.env"
 if [ -f "$E" ]; then
-  for v in ELEVENLABS_API_KEY NARRATOR_VOICE_ID OPENROUTER_API_KEY; do
+  for v in ELEVENLABS_API_KEY NARRATOR_VOICE_ID; do
     val=$(grep "^$v=" "$E" | tail -1 | cut -d= -f2- | tr -d "\"' ")
     if [ -n "$val" ]; then ok "$v" "ใส่แล้ว (ทดสอบ: $PY setup/keys.py test)"
-    elif [ $v = OPENROUTER_API_KEY ]; then warn "$v" "ยังว่าง (ไม่บังคับ — สำรองเจนภาพเมื่อโควตา ChatGPT หมด)"
     else bad "$v" "ยังว่าง" "$PY $K/setup/keys.py set $v <ค่า>"; fi
   done
 else bad ".env" "ยังไม่มีไฟล์" "bash $K/install.sh"; fi

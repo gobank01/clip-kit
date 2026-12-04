@@ -41,7 +41,10 @@ def sh(*a, **k):
 
 def img(prompt, out, style="realistic photo", model=None):
     import base64, urllib.request
-    key = env("OPENROUTER_API_KEY")  # สำรองเท่านั้น: ปกติ assets.py เจนภาพด้วย ChatGPT ครบแล้ว
+    # ปกติ assets.py เจนภาพด้วย ChatGPT ครบแล้ว — มาถึงตรงนี้แปลว่าภาพยังขาด
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        raise SystemExit(f"ภาพ {out.name} ยังไม่มี — รัน studio/assets.py ใหม่ (เจนภาพผ่าน ChatGPT)")
+    key = os.environ["OPENROUTER_API_KEY"]
     body = json.dumps({"model": model or MODEL, "modalities": ["image", "text"], "image_config": {"aspect_ratio": "9:16"},
                        "messages": [{"role": "user", "content": prompt + " " + NOFACE.format(style=style)}]}).encode()
     for _ in range(3):
