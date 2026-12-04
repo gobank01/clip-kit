@@ -215,6 +215,8 @@ def say(env, text):
     print("✓ ทำเสียงทดสอบได้ (%d ตัวอักษร) → %s" % (len(text), out))
     if sys.platform == "darwin":
         subprocess.run(["afplay", str(out)])
+    elif os.name == "nt":
+        os.startfile(str(out))  # เปิดด้วยโปรแกรมเล่นเสียงของ Windows
 
 
 def main():

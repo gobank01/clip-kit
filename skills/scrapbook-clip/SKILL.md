@@ -19,11 +19,12 @@ description: ทำคลิปแนวตั้ง 9:16 สไตล์สม�
 | ภาพ+ปก | `studio/assets.py` ผ่าน `studio/gen_image.py` (gpt-image-gen บังคับโมเดลด้วย env `CODEX_IMAGE_MODEL`) · ทีละภาพ ห้ามรันพร้อมกัน |
 
 ## ขั้นตอน (ต่อ 1 คลิป) — cd `__KIT__/factory`
+ใช้ได้ทั้ง Mac และ Windows (Git Bash) · บน Windows ถ้า `python3` ใช้ไม่ได้ให้ใช้ `python` แทนทุกคำสั่ง · สคริปต์ .sh เรียกด้วย `bash` นำหน้าเสมอ
 1. หัวข้อ: คำถามที่คนดูสงสัยจริง หรือความเชื่อผิดที่พบบ่อย · เลี่ยงเรื่องยา/โรคเฉพาะ · ไม่ขายของ
 2. เขียนบท 9–11 บรรทัด จากความรู้ที่เป็นที่ยอมรับทั่วไปเท่านั้น ห้ามแต่งตัวเลข งานวิจัย หรือเคสที่ไม่มีจริง · ตัวเลขใส่ได้ไม่เกิน 2 ตัวต่อคลิป และต้องเป็นตัวเลขที่ตรวจสอบได้ ถ้าไม่แน่ใจให้ไม่ใส่
 3. เขียน `clips/<id>/spec.json` → `python3 scrapbook/check.py clips/<id>/spec.json` ต้อง OK ไม่มี ⚠
-4. `studio/run.sh <id> '<ฮุกปก [คำแดง]>'` → ภาพ+ปก (gpt) → เสียง + ตรวจ Scribe → build → render · ผลที่ `renders/scrapbook/<id>.mp4` + `<id>-cover.png`
-5. QA: อ่าน `stt` ใน `logs/<id>.log` ทุกบรรทัด + ดู `clips/<id>/sheet.jpg` + ดึงเฟรมจุดสำคัญ แก้ spec แล้ว `scrapbook/rerender.sh <id>` (ฟรี ไม่เจนเสียงใหม่)
+4. `bash studio/run.sh <id> '<ฮุกปก [คำแดง]>'` → ภาพ+ปก (gpt) → เสียง + ตรวจ Scribe → build → render · ผลที่ `renders/scrapbook/<id>.mp4` + `<id>-cover.png`
+5. QA: อ่าน `stt` ใน `logs/<id>.log` ทุกบรรทัด + ดู `clips/<id>/sheet.jpg` + ดึงเฟรมจุดสำคัญ แก้ spec แล้ว `bash scrapbook/rerender.sh <id>` (ฟรี ไม่เจนเสียงใหม่)
 6. ไม่อัป/โพสต์ที่ไหนถ้าผู้ใช้ไม่สั่ง
 
 ## สูตรบทสำหรับคนดู 50+ (สนุก + สาระ + น่าสนใจ)
@@ -55,7 +56,7 @@ description: ทำคลิปแนวตั้ง 9:16 สไตล์สม�
 - `big` ไม่แสดง `post` ถ้าไม่มี `count` → ใส่หน่วยรวมในข้อความ · ข้อความ big กว้างเกิน ~960px ล้นจอ · พื้น grid/paper ใช้ `cls:"ink"`
 - คำอ่านผิดเพิ่มใน `skill/scripts/say.json` · แก้บรรทัดเดียวแล้ว `make.py clips/<id> all` → เจนเสียงใหม่เฉพาะบรรทัดที่เปลี่ยน
 - แก้ความเร็วคลิปที่เรนเดอร์แล้ว: ffmpeg setpts+atempo ตรงไฟล์ mp4 (อย่ารัน make.py all ซ้ำ กินเครดิต Scribe)
-- รันนานใช้ `caffeinate -dis` และอย่าพับจอ
+- รันนาน: Mac ใช้ `caffeinate -i` นำหน้าคำสั่ง และอย่าพับจอ · Windows ตั้ง Power ไม่ให้ Sleep
 
 ## รันเป็นชุด
-เขียนไฟล์คิว (`id|ฮุก [คำแดง]` ต่อบรรทัด) แล้ว `caffeinate -i studio/queue.sh <คิว>` · `touch <คิว>.end` เมื่อใส่ครบ · log `logs/queue.txt` · เครดิตเสียงเหลือ < 900 จะทำแค่ภาพแล้วรอ
+เขียนไฟล์คิว (`id|ฮุก [คำแดง]` ต่อบรรทัด) แล้ว `bash studio/queue.sh <คิว>` (Mac ใส่ `caffeinate -i` นำหน้าได้) · `touch <คิว>.end` เมื่อใส่ครบ · log `logs/queue.txt` · เครดิตเสียงเหลือ < 900 จะทำแค่ภาพแล้วรอ

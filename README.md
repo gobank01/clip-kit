@@ -12,9 +12,9 @@ Claude จะเขียนบท → เจนภาพฉาก+ปก (ฟ�
 ติดตั้ง clip-kit ให้หน่อย: รัน mkdir -p ~/clip-kit && curl -fsSL https://github.com/gobank01/clip-kit/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C ~/clip-kit แล้วอ่าน ~/clip-kit/skills/clip-kit-setup/SKILL.md ทำตามทุกขั้นจนจบ
 ```
 
-Claude ทำเองเกือบหมด คุณแค่ (1) วาง API key ElevenLabs + OpenRouter ครั้งเดียว (2) กดล็อกอิน ChatGPT ในเบราว์เซอร์ (3) ใส่รหัสผ่านเครื่อง ถ้ายังไม่มี Homebrew
+Claude ทำเองเกือบหมด คุณแค่ (1) วาง API key ElevenLabs + OpenRouter ครั้งเดียว (2) กดล็อกอิน ChatGPT ในเบราว์เซอร์ (3) Mac: ใส่รหัสผ่านเครื่องถ้ายังไม่มี Homebrew · Windows: กด Yes ตอนลงโปรแกรม
 
-ต้องมี: Mac · Claude Code · บัญชี ChatGPT Plus ขึ้นไป · บัญชี ElevenLabs (มี API key) · OpenRouter ไม่บังคับ
+ต้องมี: Mac หรือ Windows 10/11 · Claude Code · บัญชี ChatGPT Plus ขึ้นไป · บัญชี ElevenLabs (มี API key) · OpenRouter ไม่บังคับ
 
 ## ในนี้มีอะไร
 
@@ -36,12 +36,14 @@ Claude ทำเองเกือบหมด คุณแค่ (1) วาง 
 
 ## คำสั่งที่ใช้บ่อย (จากโฟลเดอร์ `factory/`)
 
+Windows: พิมพ์ใน Claude Code ได้เหมือนกัน (ใช้ Git Bash) ถ้า `python3` ไม่มีให้ใช้ `python`
+
 | คำสั่ง | ทำอะไร |
 |---|---|
 | `python3 scrapbook/check.py clips/<id>/spec.json` | ตรวจ spec |
-| `studio/run.sh <id> 'ฮุกบนปก [คำสีแดง]'` | ทำคลิปทั้งชุด |
-| `scrapbook/rerender.sh <id>` | แก้ตัวหนังสือแล้วเรนเดอร์ใหม่ ไม่เสียเครดิตเสียง |
-| `caffeinate -i studio/queue.sh myqueue.txt` | ทำทีละหลายคลิป (บรรทัดละ `id\|ฮุก [คำแดง]`) |
+| `bash studio/run.sh <id> 'ฮุกบนปก [คำสีแดง]'` | ทำคลิปทั้งชุด |
+| `bash scrapbook/rerender.sh <id>` | แก้ตัวหนังสือแล้วเรนเดอร์ใหม่ ไม่เสียเครดิตเสียง |
+| `bash studio/queue.sh myqueue.txt` | ทำทีละหลายคลิป (บรรทัดละ `id\|ฮุก [คำแดง]`) |
 | `python3 ../setup/keys.py test` | เช็ก key + เครดิตเสียงที่เหลือ |
 | `bash ../setup/doctor.sh` | ตรวจเครื่องทั้งหมด |
 

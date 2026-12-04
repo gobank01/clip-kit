@@ -160,12 +160,14 @@ def run_codex(prompt: str, dest: Path | None, timeout: int,
     # trailing positional prompt as another image path. So when refs are present
     # we feed the instruction via stdin (codex reads stdin when no prompt arg is
     # given) instead of passing it positionally.
-    cmd = ["codex", "exec", "--skip-git-repo-check", "-c", "model=" + os.environ.get("CODEX_IMAGE_MODEL", "gpt-6.1-sol")]  # config model may be unsupported on ChatGPT
+    cmd = [shutil.which("codex") or "codex", "exec", "--skip-git-repo-check", "-c", "model=" + os.environ.get("CODEX_IMAGE_MODEL", "gpt-6.1-sol")]  # config model may be unsupported on ChatGPT
     stdin_input = None
     if refs:
         for r in refs:
             cmd += ["-i", str(r)]
         stdin_input = instruction  # prompt goes through stdin, not argv
+    elif os.name == "nt":
+        stdin_input = instruction  # Windows: codex.cmd ผ่าน cmd.exe ตัดข้อความหลายบรรทัด → ส่งทาง stdin แทน
     else:
         cmd.append(instruction)
 
@@ -179,6 +181,8 @@ def run_codex(prompt: str, dest: Path | None, timeout: int,
             input=stdin_input,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=timeout,
         )
     except subprocess.TimeoutExpired:

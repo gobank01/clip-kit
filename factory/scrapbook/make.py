@@ -31,8 +31,12 @@ CHAR_DIR = KIT / "character/poses"  # ตัวละครผู้เล่า
 #   "image_style": "realistic photo" · "image_model": "<openrouter model>" · "char_dir": "/path/to/poses"
 
 
+def exe(n):  # Windows: npx/codex เป็น .cmd ต้องหา path เต็มก่อน
+    return shutil.which(str(n)) or str(n)
+
+
 def sh(*a, **k):
-    return subprocess.run(a, check=True, **k)
+    return subprocess.run([exe(a[0]), *a[1:]], check=True, **k)
 
 
 def img(prompt, out, style="realistic photo", model=None):
@@ -80,7 +84,7 @@ def voice(P, S):
     sh(sys.executable, EL, P, "voice", stdout=subprocess.DEVNULL)
     key = env("ELEVENLABS_API_KEY")
     def stt(i):
-        r = subprocess.run(["curl", "-s", "https://api.elevenlabs.io/v1/speech-to-text", "-H", f"xi-api-key: {key}", "-F", "model_id=scribe_v1",
+        r = subprocess.run([exe("curl"), "-s", "https://api.elevenlabs.io/v1/speech-to-text", "-H", f"xi-api-key: {key}", "-F", "model_id=scribe_v1",
                             "-F", "language_code=th", "-F", f"file=@{P}/audio/vo{i}.mp3"], capture_output=True, text=True)
         try: return json.loads(r.stdout).get("text")
         except Exception: return r.stdout[:80]
@@ -142,13 +146,13 @@ def build(P, S):
     (P / "audio/lock.json").write_text(json.dumps(lock, indent=1))
     (P / "audio.json").write_text(json.dumps(J, ensure_ascii=False, indent=1))
     for step in ("sfx", "music", "mix"): sh(sys.executable, EL, P, step, stdout=subprocess.DEVNULL)
-    r = subprocess.run(["npx", "--yes", "hyperframes@0.8.144", "lint"], cwd=P, capture_output=True, text=True)
+    r = subprocess.run([exe("npx"), "--yes", "hyperframes@0.8.144", "lint"], cwd=P, capture_output=True, text=True)
     print("  lint:", [l for l in r.stdout.splitlines() if "error(s)" in l or "✗" in l])
     print(f"  built · {RD}s · {len(J['cues'])} cues")
 
 
 def render(P, S):
-    name, tag = P.name, f"/tmp/sb-{P.name}"
+    name = P.name
     out = R / "renders/scrapbook"; out.mkdir(parents=True, exist_ok=True)
     F = out / f"{name}.mp4"
     shutil.rmtree(P / "snapshots", ignore_errors=True)
@@ -166,8 +170,8 @@ def render(P, S):
     sh("ffmpeg", "-loglevel", "error", "-y", "-i", str(F), "-vf", "scale=720:-2", "-c:v", "libx264", "-b:v", "1300k", "-maxrate", "1500k",
        "-bufsize", "3000k", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(pv))
     sh("ffmpeg", "-loglevel", "error", "-y", "-i", str(F), "-vf", "fps=1/3,scale=150:-1,tile=11x3", "-frames:v", "1", str(P / "sheet.jpg"))
-    lu = subprocess.run(["ffmpeg", "-i", str(F), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
-    sil = subprocess.run(["ffmpeg", "-i", str(F), "-af", "silencedetect=n=-40dB:d=1.0", "-f", "null", "-"], capture_output=True, text=True).stderr.count("silence_start")
+    lu = subprocess.run([exe("ffmpeg"), "-i", str(F), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    sil = subprocess.run([exe("ffmpeg"), "-i", str(F), "-af", "silencedetect=n=-40dB:d=1.0", "-f", "null", "-"], capture_output=True, text=True).stderr.count("silence_start")
     I = [l.strip() for l in lu.splitlines() if l.strip().startswith("I:")][-1:]
     print(f"  rendered {F.name} · {I} · silences {sil} · preview {pv.stat().st_size // 1e6:.0f}MB")
 
